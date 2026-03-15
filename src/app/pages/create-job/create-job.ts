@@ -18,7 +18,7 @@ import { JobsService } from '../../services/jobs';
 
   templateUrl: './create-job.html',
 
-  styleUrl: './create-job.css'
+  styleUrls: ['./create-job.css']
 
 })
 
@@ -42,7 +42,7 @@ export class CreateJobComponent {
 
   ) {}
 
-  createJob() {
+  createJob(): void {
 
     if (!this.title || !this.category || !this.budget || !this.description) {
 
@@ -68,9 +68,7 @@ export class CreateJobComponent {
 
     this.jobsService.createJob(jobData).subscribe({
 
-      next: (res: any) => {
-
-        console.log('Job créé :', res);
+      next: () => {
 
         this.loading = false;
 

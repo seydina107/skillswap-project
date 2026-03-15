@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 
@@ -16,7 +16,7 @@ import { JobsService } from '../../services/jobs';
 
   templateUrl: './my-bids.html',
 
-  styleUrl: './my-bids.css'
+  styleUrls: ['./my-bids.css']
 
 })
 
@@ -26,7 +26,13 @@ export class MyBidsComponent implements OnInit {
 
   loading = true;
 
-  constructor(private jobsService: JobsService) {}
+  constructor(
+
+    private jobsService: JobsService,
+
+    private cdr: ChangeDetectorRef
+
+  ) {}
 
   ngOnInit(): void {
 
@@ -44,9 +50,11 @@ export class MyBidsComponent implements OnInit {
 
         console.log('Candidatures reçues :', res);
 
-        this.applications = res;
+        this.applications = Array.isArray(res) ? res : [];
 
         this.loading = false;
+
+        this.cdr.detectChanges();
 
       },
 
@@ -57,6 +65,8 @@ export class MyBidsComponent implements OnInit {
         this.applications = [];
 
         this.loading = false;
+
+        this.cdr.detectChanges();
 
       }
 

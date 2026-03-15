@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { JobsService } from '../../services/jobs';
@@ -12,7 +12,10 @@ import { JobsService } from '../../services/jobs';
 export class JobsComponent implements OnInit {
  jobs: any[] = [];
  loading = true;
- constructor(private jobsService: JobsService) {}
+ constructor(
+   private jobsService: JobsService,
+   private cdr: ChangeDetectorRef
+ ) {}
  ngOnInit(): void {
    this.loadJobs();
  }
@@ -21,13 +24,15 @@ export class JobsComponent implements OnInit {
    this.jobsService.searchJobs().subscribe({
      next: (data: any[]) => {
        console.log('Jobs reçus :', data);
-       this.jobs = data;
+       this.jobs = Array.isArray(data) ? data : [];
        this.loading = false;
+       this.cdr.detectChanges();
      },
      error: (err: any) => {
        console.error('Erreur chargement jobs :', err);
        this.jobs = [];
        this.loading = false;
+       this.cdr.detectChanges();
      }
    });
  }

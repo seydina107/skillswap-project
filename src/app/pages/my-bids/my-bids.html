@@ -19,7 +19,7 @@
 <div *ngFor="let app of applications" class="application-item">
 <h3>{{ app.title }}</h3>
 <p><b>Catégorie :</b> {{ app.category }}</p>
-<p><b>Budget :</b> {{ app.budget }}</p>
+<p><b>Budget :</b> {{ app.budget }} $</p>
 <p><b>Description :</b> {{ app.description }}</p>
 <p><b>Date :</b> {{ app.appliedAt | date:'medium' }}</p>
 <div class="item-actions">
