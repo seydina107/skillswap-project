@@ -1,0 +1,55 @@
+<div class="edit-job-page">
+<div class="edit-job-card">
+<h2>Modifier un emploi</h2>
+<div *ngIf="loading" class="loading">
+
+      Chargement...
+</div>
+<div *ngIf="!loading">
+<input
+
+        type="text"
+
+        placeholder="Titre"
+
+        [(ngModel)]="title"
+
+      />
+<input
+
+        type="text"
+
+        placeholder="Catégorie"
+
+        [(ngModel)]="category"
+
+      />
+<input
+
+        type="number"
+
+        placeholder="Budget"
+
+        [(ngModel)]="budget"
+
+      />
+<textarea
+
+        rows="6"
+
+        placeholder="Description"
+
+        [(ngModel)]="description"
+></textarea>
+<button (click)="updateJob()" [disabled]="saving">
+
+        {{ saving ? 'Modification...' : "Modifier l'emploi" }}
+</button>
+<button class="back-btn" routerLink="/my-postings">
+
+        Retour à mes publications
+</button>
+</div>
+</div>
+</div>
+ 

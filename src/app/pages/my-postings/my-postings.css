@@ -1,0 +1,85 @@
+.postings-page {
+ max-width: 1000px;
+ margin: 40px auto;
+ padding: 20px;
+}
+.postings-card {
+ background: #f5f5fb;
+ padding: 30px;
+ border-radius: 24px;
+}
+.postings-card h2 {
+ text-align: center;
+ font-size: 52px;
+ margin-bottom: 30px;
+}
+.top-actions {
+ display: flex;
+ justify-content: center;
+ gap: 16px;
+ margin-bottom: 30px;
+ flex-wrap: wrap;
+}
+.create-btn,
+.back-btn,
+.details-btn,
+.edit-btn,
+.delete-btn {
+ border: none;
+ border-radius: 14px;
+ padding: 12px 20px;
+ font-size: 18px;
+ cursor: pointer;
+}
+.create-btn {
+ background: #2f49ff;
+ color: white;
+}
+.back-btn {
+ background: #2d3440;
+ color: white;
+}
+.details-btn {
+ background: #2f49ff;
+ color: white;
+}
+.edit-btn {
+ background: #ff9800;
+ color: white;
+}
+.delete-btn {
+ background: #e53935;
+ color: white;
+}
+.loading,
+.empty {
+ text-align: center;
+ font-size: 28px;
+ margin-top: 30px;
+}
+.jobs-list {
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+}
+.job-item {
+ background: white;
+ border-radius: 20px;
+ padding: 24px;
+ box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.job-item h3 {
+ font-size: 34px;
+ color: #3f51b5;
+ margin-bottom: 18px;
+}
+.job-item p {
+ font-size: 18px;
+ margin: 10px 0;
+}
+.item-actions {
+ display: flex;
+ gap: 12px;
+ margin-top: 20px;
+ flex-wrap: wrap;
+}

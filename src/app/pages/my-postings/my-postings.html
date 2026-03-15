@@ -1,0 +1,63 @@
+<div class="postings-page">
+<div class="postings-card">
+<h2>Mes publications</h2>
+<div class="top-actions">
+<button class="create-btn" routerLink="/create-job">
+
+        + Créer un emploi
+</button>
+<button class="back-btn" routerLink="/jobs">
+
+        Retour aux emplois
+</button>
+</div>
+<!-- Chargement -->
+<div *ngIf="loading" class="loading">
+
+      Chargement...
+</div>
+<!-- Aucun emploi -->
+<div *ngIf="!loading && jobs.length === 0" class="empty">
+
+      Vous n'avez encore publié aucun emploi.
+</div>
+<!-- Liste des emplois -->
+<div *ngIf="!loading && jobs.length > 0" class="jobs-list">
+<div *ngFor="let job of jobs" class="job-item">
+<h3>{{ job.title }}</h3>
+<p><b>Catégorie :</b> {{ job.category }}</p>
+<p><b>Budget :</b> {{ job.budget }}</p>
+<p><b>Description :</b> {{ job.description }}</p>
+<div class="item-actions">
+<!-- Voir détails -->
+<button
+
+            class="details-btn"
+
+            [routerLink]="['/job-details', job.id]">
+
+            Voir détails
+</button>
+<!-- Modifier -->
+<button
+
+            class="edit-btn"
+
+            [routerLink]="['/edit-job', job.id]">
+
+            Modifier
+</button>
+<!-- Supprimer -->
+<button
+
+            class="delete-btn"
+
+            (click)="deleteJob(job.id)">
+
+            Supprimer
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>

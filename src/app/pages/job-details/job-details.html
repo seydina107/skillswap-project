@@ -1,0 +1,27 @@
+<div class="job-details-page">
+<div class="job-details-card">
+<h2>Détails de l'emploi</h2>
+<div *ngIf="loading">
+
+      Chargement...
+</div>
+<div *ngIf="!loading && job">
+<h3>{{ job.title }}</h3>
+<p><b>Catégorie :</b> {{ job.category }}</p>
+<p><b>Budget :</b> {{ job.budget }}</p>
+<p><b>Description :</b></p>
+<p>{{ job.description }}</p>
+<div class="actions">
+<button class="apply-btn" (click)="applyToJob()">
+
+          Postuler
+</button>
+<button routerLink="/jobs">
+
+          Retour aux emplois
+</button>
+</div>
+</div>
+</div>
+</div>
+ 

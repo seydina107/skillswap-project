@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Registre</h2>
+
+  <form (ngSubmit)="register()">
+    <input [(ngModel)]="user.name" name="name" placeholder="Nom" />
+
+    <input [(ngModel)]="user.username" name="username" placeholder="Nom d'utilisateur" />
+
+    <input [(ngModel)]="user.email" name="email" placeholder="E-mail" />
+
+    <input [(ngModel)]="user.password" name="password" type="password" placeholder="Mot de passe" />
+
+    <textarea [(ngModel)]="user.bio" name="bio" placeholder="Bio"></textarea>
+
+    <input [(ngModel)]="user.skills" name="skills" placeholder="Compétences (Angular, CSS, JS)" />
+
+    <button type="submit">Register</button>
+  </form>
+</div>

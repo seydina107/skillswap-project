@@ -1,0 +1,12 @@
+.container {
+  width: 500px;
+  margin: 60px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+p {
+  margin: 10px 0;
+}

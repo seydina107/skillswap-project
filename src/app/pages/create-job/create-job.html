@@ -1,0 +1,31 @@
+<div class="create-job-page">
+<div class="create-job-card">
+<h2>Créer un emploi</h2>
+<input
+     type="text"
+     placeholder="Titre"
+     [(ngModel)]="title"
+   />
+<input
+     type="text"
+     placeholder="Catégorie"
+     [(ngModel)]="category"
+   />
+<input
+     type="number"
+     placeholder="Budget"
+     [(ngModel)]="budget"
+   />
+<textarea
+     rows="6"
+     placeholder="Description"
+     [(ngModel)]="description"
+></textarea>
+<button (click)="createJob()" [disabled]="loading">
+     {{ loading ? 'Création...' : 'Créer l’emploi' }}
+</button>
+<button class="back-btn" routerLink="/jobs">
+     Retour aux emplois
+</button>
+</div>
+</div>

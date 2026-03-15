@@ -1,0 +1,116 @@
+.create-job-page {
+
+  min-height: 100vh;
+
+  background: #f4f7fb;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 40px 20px;
+
+}
+
+.create-job-card {
+
+  width: 100%;
+
+  max-width: 600px;
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 30px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+}
+
+.create-job-card h2 {
+
+  text-align: center;
+
+  margin-bottom: 24px;
+
+  color: #1f2d3d;
+
+}
+
+.create-job-card input,
+
+.create-job-card textarea {
+
+  width: 100%;
+
+  padding: 14px 16px;
+
+  margin-bottom: 16px;
+
+  border: 1px solid #d9e2ec;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  box-sizing: border-box;
+
+}
+
+.create-job-card input:focus,
+
+.create-job-card textarea:focus {
+
+  outline: none;
+
+  border-color: #2563eb;
+
+}
+
+.create-job-card button {
+
+  width: 100%;
+
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  margin-top: 8px;
+
+}
+
+.create-job-card button:hover {
+
+  background: #1d4ed8;
+
+}
+
+.back-btn {
+
+  background: #e5e7eb !important;
+
+  color: #111827 !important;
+
+}
+
+.back-btn:hover {
+
+  background: #d1d5db !important;
+
+}
+ 

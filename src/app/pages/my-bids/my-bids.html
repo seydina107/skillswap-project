@@ -1,0 +1,34 @@
+<div class="bids-page">
+<div class="bids-card">
+<h2>Mes candidatures</h2>
+<div class="top-actions">
+<button class="back-btn" routerLink="/jobs">
+
+        Retour aux emplois
+</button>
+</div>
+<div *ngIf="loading" class="loading">
+
+      Chargement...
+</div>
+<div *ngIf="!loading && applications.length === 0" class="empty">
+
+      Aucune candidature pour le moment.
+</div>
+<div *ngIf="!loading && applications.length > 0" class="applications-list">
+<div *ngFor="let app of applications" class="application-item">
+<h3>{{ app.title }}</h3>
+<p><b>Catégorie :</b> {{ app.category }}</p>
+<p><b>Budget :</b> {{ app.budget }}</p>
+<p><b>Description :</b> {{ app.description }}</p>
+<p><b>Date :</b> {{ app.appliedAt | date:'medium' }}</p>
+<div class="item-actions">
+<button class="delete-btn" (click)="deleteApplication(app.id)">
+
+            Retirer
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
